@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <!-- Faz o site funcionar bem em celular também -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Clima App</title>
+</head>
+<body>
+    <div class="container">
+    <h1>🌦️ Consulta de Clima</h1>
+
+    <form method="POST">
+        <input type="text" name="cidade" placeholder="Digite o nome da cidade" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if cidade %}
+        <h2>{{ cidade }}</h2>
+    {% endif %}
+
+    {% if dados_clima %}
+        {% if dados_clima is string %}
+            <p>{{ dados_clima }}</p>
+        {% else %}
+            <h3>🌡️ Temperatura: {{ dados_clima.temperatura }} °C</h3>
+            <p>☁️ Clima: {{ dados_clima.descricao }}</p>
+            <p>💧 Umidade: {{ dados_clima.umidade }}%</p>
+        {% endif %}
+    {% endif %}
+
+    </div>
+</body>
+</html>
